@@ -1119,7 +1119,7 @@ function pdfErzeuge(d){
   const objekte=[null,null,
     '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>',
     '<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'];
-  bilder.forEach(b=>objekte.push('<</Type/XObject/Subtype/Image/Width '+b.w+' /Height '+b.h+' /ColorSpace/DeviceRGB /BitsPerComponent 8 /Filter[/ASCIIHexDecode/DCTDecode] /Length '+(b.hex.length+1)+'>>stream\n'+b.hex+'>\nendstream'));
+  bilder.forEach(b=>objekte.push('<</Type/XObject/Subtype/Image/Width '+b.w+' /Height '+b.h+' /ColorSpace/DeviceRGB /BitsPerComponent 8 /Filter[/ASCIIHexDecode/DCTDecode] /Length '+(b.hex.length+1)+'>>\nstream\n'+b.hex+'>\nendstream'));
   const xobj=bilder.map((b,i)=>'/X'+i+' '+(5+i)+' 0 R').join(' ');
   const kids=[];
   seiten.forEach(inhalt=>{

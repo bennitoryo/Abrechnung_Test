@@ -311,6 +311,7 @@ globalThis.pdfApi = {
   assert.ok(Number.isInteger(startXref));
   assert.equal(output.slice(startXref, startXref + 4), 'xref');
   assert.match(output, /\/Filter\[\s*\/ASCIIHexDecode\s*\/DCTDecode\s*\]/);
+  assert.match(output, /\/Subtype\/Image[^\n]*>>\nstream\n/);
   assert.equal((output.match(/\/Subtype\/Image/g) || []).length, 3);
   assert.match(output, /\/Type\/Page\/Parent 2 0 R/);
   assert.ok(output.includes('(DJK-SSG Bensheim'));

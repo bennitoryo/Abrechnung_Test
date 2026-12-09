@@ -16,6 +16,7 @@
   header{background:#fff;border-bottom:4px solid var(--gruen);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:24px}
   .kopfLinks h1{font-size:26px;font-weight:700;color:#555;margin:0;line-height:1.2}
   .kopfLinks .untertitel{font-size:16px;font-weight:600;color:#444;margin-top:4px}
+  .druckName,.druckFeldWert{display:none}
   .logo{display:block;width:190px;max-width:40vw;height:auto}
   .inhalt{max-width:1100px;margin:auto;padding:16px}
   .karte{background:#fff;margin:14px 0;padding:16px;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
@@ -30,8 +31,9 @@
   /* ÜL-Klasse Kacheln */
   .klasseAuswahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
   .klasseAuswahl label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--linie);border-radius:8px;padding:10px;cursor:pointer;font-size:14px;font-weight:600;color:#333;margin:0;background:#fff}
-  .klasseAuswahl input{width:auto;accent-color:var(--gruen)}
-  .klasseAuswahl .satz{margin-left:auto;font-size:12px;font-weight:600;color:var(--gruen-dunkel);white-space:nowrap}
+  .klasseAuswahl input{width:auto;flex:0 0 auto;accent-color:var(--gruen)}
+  .klasseAuswahl .klassenText{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+  .klasseAuswahl .satz{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:600;color:var(--gruen-dunkel);white-space:nowrap}
   .klasseAuswahl label.gewaehlt{border-color:var(--gruen);background:#eef8e8}
   .klasseLabel{margin-top:14px}
   /* Terminliste */
@@ -61,7 +63,7 @@
   /* Zusammenfassung */
   .zusammenfassung{display:flex;gap:26px;flex-wrap:wrap;font-size:15px}
   .zusammenfassung .feld b{display:block;font-size:12px;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:.03em}
-  .zusammenfassung .feld span{font-size:22px;font-weight:700;color:var(--gruen-dunkel)}
+  .zusammenfassung .feld span{font-size:16px;font-weight:700;color:var(--gruen-dunkel)}
   .satzZeile{display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;margin-top:14px;padding-top:12px;border-top:2px solid var(--gruen);font-size:16px}
   .satzZeile .betrag{margin-left:auto;font-size:22px;font-weight:700;color:var(--gruen-dunkel)}
   /* Verein */
@@ -80,21 +82,36 @@
   /* Druck */
   @media print{
     @page{size:A4;margin:12mm}
-    body{background:#fff;font-size:12px}
-    header{border-bottom:2px solid var(--gruen);padding:0 0 8px}
-    .kopfLinks h1{font-size:18px;color:#555}
-    .kopfLinks .untertitel{font-size:13px}
-    .logo{width:150px}
+    body{background:#fff;font-size:11pt;line-height:1.35}
+    header{border-bottom:2px solid var(--gruen);padding:0 0 8px;gap:12px;align-items:flex-start}
+    .kopfLinks{min-width:0}
+    .kopfLinks h1{font-size:15pt;color:#555}
+    .kopfLinks .untertitel{font-size:10pt}
+    .druckName{display:block;font-size:17pt;font-weight:700;line-height:1.2;color:var(--gruen-dunkel);margin-top:3px;overflow-wrap:anywhere}
+    .logo{width:130px;max-width:30vw}
     .inhalt{max-width:none;padding:0}
-    .karte{box-shadow:none;border:none;border-bottom:1px solid var(--linie);border-radius:0;margin:8px 0;padding:8px 0;page-break-inside:avoid}
-    .karte.terminKarte{border-bottom:none;page-break-inside:auto}
+    .karte{box-shadow:none;border:none;border-bottom:1px solid var(--linie);border-radius:0;margin:8px 0;padding:8px 0;page-break-inside:avoid;break-inside:avoid}
+    .karte.terminKarte{border-bottom:none;page-break-inside:auto;break-inside:auto}
     .knopfReihe,.funKarte,.loeschen,.knopf,.speicherInfo,.gemeldetBox,.dateiInput,.hinweisText.screen,.klasseLabel,.warnBox.warnGelb .badgeKommentar{display:none!important}
-    .terminTabelle th,.terminTabelle td{padding:3px 4px;font-size:11px}
+    .karte h2{font-size:12pt;margin-bottom:8px;break-after:avoid}
+    label{font-size:9pt}
+    input:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([type=file]),select{display:none!important}
+    .druckFeldWert{display:block;max-width:100%;font-size:10pt;line-height:1.3;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+    .unterschriftBox h3 .druckFeldWert{display:inline}
+    .klasseAuswahl{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .klasseAuswahl label{min-width:0;padding:7px;gap:6px;font-size:10pt;align-items:flex-start}
+    .klasseAuswahl label input{margin-top:2px}
+    .klasseAuswahl .klassenText{font-size:10pt;line-height:1.25}
+    .klasseAuswahl .satz{font-size:9pt;line-height:1.25;margin-left:auto}
+    .zusammenfassung .feld span{font-size:12px}
+    .terminTabelle{table-layout:fixed;font-size:9.5pt}
+    .terminTabelle th,.terminTabelle td{padding:4px 5px;font-size:9.5pt;overflow-wrap:anywhere;word-break:normal}
+    .terminTabelle th{font-size:9pt}
     .terminTabelle thead{display:table-header-group}
-    tr{page-break-inside:avoid}
+    .terminTabelle tr{page-break-inside:avoid;break-inside:avoid}
+    .terminTabelle input,.terminTabelle select{display:none}
     canvas{width:90%;border-color:#777}
-    footer{margin:10px auto 0;padding:0;font-size:10px}
-    input,select{border:none;padding:0}
+    footer{margin:10px auto 0;padding:0;font-size:8pt}
     .badge{border:1px solid currentColor}
   }
   @media (max-width:640px){
@@ -106,6 +123,7 @@
 <body>
 <header>
   <div class="kopfLinks">
+    <div class="druckName" id="druckName" aria-hidden="true"></div>
     <h1>DJK-SSG Bensheim</h1>
     <div class="untertitel">Übungsleiterabrechnung &ndash; Abrechnung Trainingsstunden für <span id="titelZeitraum">Q1 2026</span></div>
   </div>
@@ -126,6 +144,7 @@
   <div class="karte">
     <h2>Angaben zur Abrechnung</h2>
     <div class="raster">
+      <div><label for="name">Name</label><input id="name" placeholder="Vor- und Nachname"></div>
       <div><label for="jahr">Abrechnungsjahr</label>
         <select id="jahr"></select></div>
       <div><label for="zeitraumTyp">Zeitraum</label>
@@ -138,7 +157,6 @@
         </select></div>
       <div id="feldVon" style="display:none"><label for="von">Von</label><input type="date" id="von"></div>
       <div id="feldBis" style="display:none"><label for="bis">Bis</label><input type="date" id="bis"></div>
-      <div><label for="name">Name</label><input id="name" placeholder="Vor- und Nachname"></div>
       <div><label for="abteilung">Abteilung</label>
         <select id="abteilung" onchange="abteilungGewechselt()">
           <option>Badminton</option>
@@ -168,10 +186,10 @@
     </div>
     <div class="klasseLabel"><label>Übungsleiter-Klasse (entscheidet über den Stundensatz)</label></div>
     <div class="klasseAuswahl" id="klasseAuswahl">
-      <label><input type="radio" name="klasse" value="3.25">Helfer*in <span class="satz">3,25 €</span></label>
-      <label><input type="radio" name="klasse" value="6.50">Übungsleiter*in <span class="satz">6,50 €</span></label>
-      <label><input type="radio" name="klasse" value="9.75">Qualifizierte*r ÜL <span class="satz">9,75 €</span></label>
-      <label><input type="radio" name="klasse" value="13">Lizenzierte*r ÜL <span class="satz">13,00 €</span></label>
+      <label><input type="radio" name="klasse" value="3.25"><span class="klassenText">Helfer*in</span><span class="satz">3,25 €</span></label>
+      <label><input type="radio" name="klasse" value="6.50"><span class="klassenText">Übungsleiter*in</span><span class="satz">6,50 €</span></label>
+      <label><input type="radio" name="klasse" value="9.75"><span class="klassenText">Qualifizierte*r ÜL</span><span class="satz">9,75 €</span></label>
+      <label><input type="radio" name="klasse" value="13"><span class="klassenText">Lizenzierte*r ÜL</span><span class="satz">13,00 €</span></label>
     </div>
   </div>
 
@@ -856,7 +874,28 @@ function importiere(ev){
   leser.readAsText(datei);
 }
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function drucken(){ sortiereBeiBedarf(); berechne(); window.print(); }
+function druckwerteVorbereiten(){
+  document.querySelectorAll('input:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([type=file]),select').forEach(feld=>{
+    let wert=feld.nextElementSibling;
+    if(!wert||!wert.classList.contains('druckFeldWert')){
+      wert=document.createElement('span');
+      wert.className='druckFeldWert';
+      wert.setAttribute('aria-hidden','true');
+      feld.insertAdjacentElement('afterend',wert);
+    }
+    if(feld.tagName==='SELECT'){
+      const option=feld.options[feld.selectedIndex];
+      wert.textContent=option?option.textContent:'';
+    }
+    else if(feld.type==='date') wert.textContent=feld.value?datumDeutsch(feld.value):'';
+    else if(feld.type==='number'&&feld.value!=='') wert.textContent=Number(feld.value).toLocaleString('de-DE',{maximumFractionDigits:2});
+    else wert.textContent=feld.value||'';
+  });
+}
+function druckwerteEntfernen(){ document.querySelectorAll('.druckFeldWert').forEach(wert=>wert.remove()); }
+window.addEventListener('beforeprint',druckwerteVorbereiten);
+window.addEventListener('afterprint',druckwerteEntfernen);
+function drucken(){ sortiereBeiBedarf(); berechne(); druckwerteVorbereiten(); window.print(); }
 function druckAnsicht(){
   sortiereBeiBedarf(); berechne();
   const html='<!doctype html>'+erstelleDruckHtml(sammleDaten());
@@ -889,30 +928,40 @@ function erstelleDruckHtml(d){
   }).join('');
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Abrechnung Trainingsstunden ${esc(zeitraum)}</title>
 <style>
-  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#222;font-size:13px;margin:14px}
-  header{border-bottom:3px solid #5fb13b;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
-  header h1{font-size:18px;color:#555;margin:0}
-  header .logo{width:150px;height:auto}
-  table{width:100%;border-collapse:collapse;margin:8px 0}
-  th,td{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}
+  *{box-sizing:border-box}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#222;font-size:12px;line-height:1.4;margin:14px}
+  header{border-bottom:3px solid #5fb13b;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  header>div{min-width:0}
+  header h1{font-size:16px;color:#555;margin:0}
+  header .name{font-size:22px;line-height:1.2;font-weight:700;color:#3f8a28;margin:3px 0;overflow-wrap:anywhere}
+  header .logo{width:140px;max-width:30%;height:auto;object-fit:contain}
+  table{width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0}
+  th,td{border:1px solid #ccc;padding:5px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
   th{background:#eef8e8;font-size:11px}
-  h2{font-size:13px;color:#3f8a28;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+  .stammdaten th{width:16%}
+  .stammdaten td{width:34%}
+  h2{font-size:13px;color:#3f8a28;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.04em;break-after:avoid}
   .pruefHinweis{color:#b00020;font-weight:600}
   .rechnung{font-size:15px;font-weight:700;color:#3f8a28;margin:10px 0}
   .star{font-size:12px;color:#7a6500}
-  .unterschriften{display:flex;gap:24px;margin-top:24px}
+  .unterschriften{display:flex;gap:24px;margin-top:24px;break-inside:avoid}
   .unterschriften>div{flex:1;border-top:1px solid #666;padding-top:6px}
   .unterschriften img{max-width:260px;max-height:80px;display:block}
   footer{margin-top:20px;border-top:1px solid #ccc;padding-top:8px;font-size:11px;color:#666;display:flex;justify-content:space-between}
   .noprint{margin:18px 0;padding:12px 18px;background:#5fb13b;color:#fff;border:none;border-radius:6px;font-size:15px;font-weight:600}
-  @media print{.noprint{display:none}body{margin:0;font-size:11px}header .logo{width:130px}}
+  thead{display:table-header-group}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  @media print{.noprint{display:none}body{margin:0;font-size:10pt}header .logo{width:120px}h2{font-size:11pt}th,td{font-size:9pt;padding:4px}}
 </style></head><body onload="setTimeout(function(){window.print()},400)">
-<header><h1>DJK-SSG Bensheim &middot; Übungsleiterabrechnung</h1><img class="logo" src="${logo}" alt="DJK SSG Bensheim"></header>
-<h2>Abrechnung Trainingsstunden für ${esc(zeitraum)}</h2>
+<header><div><div class="name">${esc(d.name||'Übungsleiter*in')}</div><h1>DJK-SSG Bensheim &middot; Übungsleiterabrechnung</h1><div>Abrechnung Trainingsstunden für ${esc(zeitraum)}</div></div><img class="logo" src="${logo}" alt="DJK SSG Bensheim"></header>
 ${pruefung.hinweise.length?'<p class="pruefHinweis">Bitte prüfen: '+pruefung.hinweise.map(esc).join(' ')+'</p>':''}
-<table>
-  <tr><th style="width:22%">Name</th><td>${esc(d.name)}</td><th style="width:16%">Abteilung</th><td>${esc(d.abteilung)}</td><th style="width:16%">Geburtsdatum</th><td>${esc(d.gebdatum?datumDeutsch(d.gebdatum):'')}</td></tr>
-  <tr><th>ÜL-Klasse</th><td>${esc(klassenName(d.klasse))} (${satz?fmtEuro(satz):'–'})</td><th>Kontoinhaber/in</th><td>${esc(d.kontoinhaber||d.name)}</td><th>IBAN</th><td>${esc(d.iban)}</td></tr>
+<h2>Angaben zur Abrechnung</h2>
+<table class="stammdaten">
+  <tr><th>Name</th><td>${esc(d.name)}</td><th>Abteilung</th><td>${esc(d.abteilung)}</td></tr>
+  <tr><th>Geburtsdatum</th><td colspan="3">${esc(d.gebdatum?datumDeutsch(d.gebdatum):'')}</td></tr>
+  <tr><th>ÜL-Klasse</th><td colspan="3">${esc(klassenName(d.klasse))} (${satz?fmtEuro(satz):'–'})</td></tr>
+  <tr><th>Kontoinhaber/in</th><td colspan="3">${esc(d.kontoinhaber||d.name)}</td></tr>
+  <tr><th>IBAN</th><td colspan="3">${esc(d.iban)}</td></tr>
 </table>
 <h2>Trainingstermine</h2>
 <table>
@@ -947,6 +996,25 @@ function pdfEsc(s){
     else if(c===0x2713||c===0x2715)r+='ok'; else if(c<32||c>255)r+='?'; else r+=z;
   }
   return r.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+}
+function pdfTextUmbruch(wert,breite,schriftgroesse){
+  const maxZeichen=Math.max(1,Math.floor((breite-6)/(schriftgroesse*0.95)));
+  const zeilen=[];
+  let zeile='';
+  String(wert==null?'':wert).split(/\s+/).filter(Boolean).forEach(wort=>{
+    let rest=[...wort];
+    while(rest.length>maxZeichen){
+      if(zeile){ zeilen.push(zeile); zeile=''; }
+      zeilen.push(rest.slice(0,maxZeichen).join(''));
+      rest=rest.slice(maxZeichen);
+    }
+    wort=rest.join('');
+    if(!wort) return;
+    if(zeile&&zeile.length+1+wort.length>maxZeichen){ zeilen.push(zeile); zeile=''; }
+    zeile+=(zeile?' ':'')+wort;
+  });
+  if(zeile) zeilen.push(zeile);
+  return zeilen.length?zeilen:[''];
 }
 function base64ZuHex(b64){
   const bin=atob(b64); let h='';
@@ -1024,6 +1092,8 @@ function pdfErzeuge(d){
   const pruefung=abrechnungsPruefung(d);
 
   const SP=[24,66,120,36,150,119]; /* Spaltenbreiten Terminliste, Summe 515pt */
+  const SX=[43,67,133,253,289,439];
+  const SEITENENDE=780;
   let o=[], seiten=[], y=0;
   const Y=t=>(842-t);
   const neu=()=>{ if(o.length) seiten.push(o.join('\n')); o=[]; y=0; };
@@ -1035,84 +1105,134 @@ function pdfErzeuge(d){
   function kopf(){
     y=24;
     if(iLogo>=0){ const b=bilder[iLogo]; const w=26*b.w/b.h; bild(iLogo,595-40-w,y,w,26); }
-    text(40,'DJK-SSG Bensheim · Übungsleiterabrechnung',13,true,'0.35 0.35 0.35');
-    y+=20;
+    pdfTextUmbruch(d.name||'Übungsleiter*in',350,16).forEach(zeile=>{
+      text(40,zeile,16,true,'0.25 0.54 0.16');
+      y+=19;
+    });
+    y+=3; text(40,'DJK-SSG Bensheim · Übungsleiterabrechnung',9,true,'0.35 0.35 0.35');
+    y+=13;
     o.push('1.5 w 0.37 0.69 0.23 RG 40 '+Y(y)+' m 555 '+Y(y)+' l S');
-    y+=14; text(40,'Abrechnung Trainingsstunden für '+zeitraum,12,true,'0.25 0.54 0.16');
+    y+=12; text(40,'Abrechnung Trainingsstunden für '+zeitraum,10,true,'0.25 0.54 0.16');
     y+=8; linie(40,y,555,y);
   }
+  function einfacheNeueSeite(){ neu(); kopf(); }
   function kopfzeile(){
     fuellen(40,y,SP.reduce((a,b)=>a+b,0),13); y+=10;
-    let x=43; text(x,'#',8,true); x+=SP[0];
-    text(x,'Datum',8,true); x+=SP[1];
-    text(x,'Sportstätte',8,true); x+=SP[2];
-    text(x,'Std.',8,true); x+=SP[3];
-    text(x,'Hinweis',8,true); x+=SP[4];
-    text(x,'Anmerkung',8,true);
+    const titel=['#','Datum','Sportstätte','Std.','Hinweis','Anmerkung'];
+    titel.forEach((wert,i)=>text(SX[i],wert,8,true));
     y+=3; linie(40,y,555,y);
   }
   neu(); kopf();
 
   /* Stammdaten */
   const stamm=[
-    ['Name',d.name||'','Abteilung',d.abteilung||'','Geburtsdatum',d.gebdatum?datumDeutsch(d.gebdatum):''],
-    ['ÜL-Klasse',klassenName(d.klasse)+(satz?' ('+fmtEuro(satz)+')':''),'Kontoinhaber/in',d.kontoinhaber||d.name||'','IBAN',d.iban||'']
+    ['Name',d.name||''],
+    ['Abteilung',d.abteilung||''],
+    ['Geburtsdatum',d.gebdatum?datumDeutsch(d.gebdatum):''],
+    ['ÜL-Klasse',klassenName(d.klasse)+(satz?' ('+fmtEuro(satz)+')':'')],
+    ['Kontoinhaber/in',d.kontoinhaber||d.name||''],
+    ['IBAN',d.iban||'']
   ];
-  y=96;
-  stamm.forEach(z=>{
-    text(40,z[0]+':',8,true); text(105,z[1],8,false);
-    text(230,z[2]+':',8,true); text(310,z[3],8,false);
-    text(430,z[4]+':',8,true); y+=13; text(430,z[5],8,false); y+=1;
+  y+=8;
+  stamm.forEach(([label,wert])=>{
+    text(40,label+':',8,true);
+    const zeilen=pdfTextUmbruch(wert,440,8);
+    zeilen.forEach(zeile=>{ text(115,zeile,8,false,'0 0 0'); y+=10; });
+    if(zeilen.length===1) y+=2;
   });
 
   /* Terminliste */
-  y+=8; text(40,'Trainingstermine',10,true,'0.25 0.54 0.16'); y+=6;
+  y+=6; text(40,'Trainingstermine',10,true,'0.25 0.54 0.16'); y+=6;
   pruefung.hinweise.forEach(hinweis=>{
-    text(40,'Prüfhinweis: '+hinweis,8,true,'0.69 0 0');
-    y+=10;
+    const hinweisZeilen=pdfTextUmbruch('Prüfhinweis: '+hinweis,515,8);
+    hinweisZeilen.forEach(zeile=>{
+      if(y+10>SEITENENDE) einfacheNeueSeite();
+      text(40,zeile,8,true,'0.69 0 0');
+      y+=10;
+    });
   });
   kopfzeile();
+  function terminNeueSeite(){
+    neu(); kopf();
+    y+=8; text(40,'Trainingstermine (Fortsetzung)',10,true,'0.25 0.54 0.16'); y+=6;
+    kopfzeile();
+  }
   let nr=0;
   zeilen.forEach(t=>{
-    if(y>790){ neu(); kopf(); y+=8; text(40,'Trainingstermine (Fortsetzung)',10,true,'0.25 0.54 0.16'); y+=6; kopfzeile(); }
     nr++;
     const s=parseFloat(t.std||0);
     const fer=ferienInfo(t.datum), ftag=feiertagsName(t.datum);
     let hinweis=fer?('* '+fer.name+(t.gemeldet?' (gemeldet)':'')):'';
     if(ftag) hinweis+=(hinweis?' · ':'')+'Feiertag: '+ftag;
     if(!pruefung.zeitraumUngueltig&&liegtAusserhalbZeitraum(t.datum,pruefung.grenzen)) hinweis+=(hinweis?' · ':'')+'Zeitraum prüfen';
-    y+=11;
-    let x=43;
-    text(x,String(nr),8); x+=SP[0];
-    text(x,datumDeutsch(t.datum),8); x+=SP[1];
-    text(x,t.ort||'',8); x+=SP[2];
-    text(x,(s?fmtZahl(s):''),8); x+=SP[3];
-    text(x,hinweis,8); x+=SP[4];
-    text(x,t.anmerkung||'',8);
-    y+=3; linie(40,y,555,y);
+    const zellWerte=[String(nr),datumDeutsch(t.datum),t.ort||'',(s?fmtZahl(s):''),hinweis,t.anmerkung||''];
+    const zellZeilen=zellWerte.map((wert,i)=>pdfTextUmbruch(wert,SP[i],8));
+    const zeilenAnzahl=Math.max(...zellZeilen.map(zeilen_=>zeilen_.length));
+    if(zeilenAnzahl<=55&&y+zeilenAnzahl*10+3>SEITENENDE) terminNeueSeite();
+    let zeilenIndex=0;
+    while(zeilenIndex<zeilenAnzahl){
+      let verfuegbareZeilen=Math.floor((SEITENENDE-y-3)/10);
+      if(verfuegbareZeilen<1){ terminNeueSeite(); verfuegbareZeilen=Math.floor((SEITENENDE-y-3)/10); }
+      const teilZeilen=Math.min(verfuegbareZeilen,zeilenAnzahl-zeilenIndex);
+      for(let zeile=zeilenIndex;zeile<zeilenIndex+teilZeilen;zeile++){
+        zellZeilen.forEach((werte_,i)=>text(SX[i],werte_[zeile]||'',8,false));
+        y+=10;
+      }
+      y+=3; linie(40,y,555,y);
+      zeilenIndex+=teilZeilen;
+      if(zeilenIndex<zeilenAnzahl) terminNeueSeite();
+    }
   });
-  y+=4; text(43,'Gesamtstunden',9,true); text(43+SP[0]+SP[1]+SP[2],fmtZahl(std),9,true);
-  y+=16; text(40,'Gesamtstundenzahl × Stundensatz: '+fmtZahl(std)+' × '+(satz?fmtEuro(satz):'–')+' = '+(satz?fmtEuro(std*satz):'0,00 €')+'   ('+anz+' Termin(e))',11,true,'0.25 0.54 0.16');
-  y+=12; text(40,'Zuvor vereinbarte Trainingsstunden in den Ferien sind mit * gekennzeichnet. Die rechtzeitige Beantragung',7.5,false,'0.48 0.4 0');
-  y+=9;  text(40,'(4 Wochen vor Ferienbeginn) der Stunden in den Ferien erfolgt über den Abteilungsleiter an die Geschäftsstelle.',7.5,false,'0.48 0.4 0');
+  if(y+200>SEITENENDE) einfacheNeueSeite();
+  y+=4; text(43,'Gesamtstunden',9,true); text(SX[3],fmtZahl(std),9,true);
+  y+=16;
+  function absatz(inhalt,breite,g,zeilenAbstand,fett,farbe){
+    pdfTextUmbruch(inhalt,breite,g).forEach(zeile=>{
+      if(y+zeilenAbstand>SEITENENDE) einfacheNeueSeite();
+      text(40,zeile,g,fett,farbe);
+      y+=zeilenAbstand;
+    });
+  }
+  absatz('Gesamtstundenzahl × Stundensatz: '+fmtZahl(std)+' × '+(satz?fmtEuro(satz):'–')+' = '+(satz?fmtEuro(std*satz):'0,00 €')+'   ('+anz+' Termin(e))',515,11,14,true,'0.25 0.54 0.16');
+  y+=2;
+  absatz('Zuvor vereinbarte Trainingsstunden in den Ferien sind mit * gekennzeichnet. Die rechtzeitige Beantragung (4 Wochen vor Ferienbeginn) der Stunden in den Ferien erfolgt über den Abteilungsleiter an die Geschäftsstelle.',515,7.5,9,false,'0.48 0.4 0');
 
   /* Vereinskasse */
+  if(y+125>SEITENENDE) einfacheNeueSeite();
   y+=14; text(40,'Für die Vereinskasse',10,true,'0.25 0.54 0.16'); y+=4;
   linie(40,y,555,y); y+=11;
-  text(40,'Kostenstelle: '+(d.kostenstelle||''),8.5); text(230,'Überwiesen am: '+(d.ueberwiesenAm?datumDeutsch(d.ueberwiesenAm):''),8.5); text(430,'Datum/Zeichen: '+(d.datumZeichen||''),8.5);
-  y+=6; linie(40,y,555,y);
+  const kassenwerte=[
+    ['Kostenstelle: '+(d.kostenstelle||''),40,175],
+    ['Überwiesen am: '+(d.ueberwiesenAm?datumDeutsch(d.ueberwiesenAm):''),230,175],
+    ['Datum / Zeichen: '+(d.datumZeichen||''),420,135]
+  ];
+  const kassenZeilen=kassenwerte.map(([wert,,breite])=>pdfTextUmbruch(wert,breite,8.5));
+  const kassenStart=y;
+  kassenZeilen.forEach((zeilen_,i)=>zeilen_.forEach((zeile,j)=>{
+    y=kassenStart+j*11; text(kassenwerte[i][1],zeile,8.5,false);
+  }));
+  y=kassenStart+Math.max(...kassenZeilen.map(zeilen_=>zeilen_.length))*11+6;
+  linie(40,y,555,y);
 
   /* Unterschriften */
-  if(y>660){ neu(); kopf(); }
+  if(y+125>SEITENENDE){ einfacheNeueSeite(); }
   y+=30;
   if(iUl>=0) bild(iUl,40,y,180,45);
   if(iAbt>=0) bild(iAbt,315,y,180,45);
   y+=50; linie(40,y,260,y); linie(315,y,535,y);
   y+=10;
-  text(40,(d.name||'')+' – Übungsleiter*in/Helfer*in, Datum: '+(d.datumUl?datumDeutsch(d.datumUl):''),8);
-  text(315,(d.abtName||'')+' – Abteilungsleitung/Stellv., Datum: '+(d.datumAbt?datumDeutsch(d.datumAbt):''),8);
-  y+=18; text(40,'DJK|SSG Bensheim · Augartenstraße 13 · 64625 Bensheim · www.ssg-bensheim.de',7.5,false,'0.4 0.4 0.4');
-  y+=9;  text(40,'B6 · B6_Abrechnung_Trainingsstunden · Formular v1.0 (PDF-Export)',7.5,false,'0.4 0.4 0.4');
+  const unterschriftStart=y;
+  const unterschriftTexte=[
+    [40,(d.name||'')+' – Übungsleiter*in/Helfer*in, Datum: '+(d.datumUl?datumDeutsch(d.datumUl):''),220],
+    [315,(d.abtName||'')+' – Abteilungsleitung/Stellv., Datum: '+(d.datumAbt?datumDeutsch(d.datumAbt):''),220]
+  ];
+  const unterschriftZeilen=unterschriftTexte.map(([,wert,breite])=>pdfTextUmbruch(wert,breite,8));
+  unterschriftZeilen.forEach((zeilen_,i)=>zeilen_.forEach((zeile,j)=>{
+    y=unterschriftStart+j*10; text(unterschriftTexte[i][0],zeile,8,false);
+  }));
+  y=unterschriftStart+Math.max(...unterschriftZeilen.map(zeilen_=>zeilen_.length))*10+8;
+  absatz('DJK|SSG Bensheim · Augartenstraße 13 · 64625 Bensheim · www.ssg-bensheim.de',515,7.5,9,false,'0.4 0.4 0.4');
+  absatz('B6 · B6_Abrechnung_Trainingsstunden · Formular v1.0 (PDF-Export)',515,7.5,9,false,'0.4 0.4 0.4');
   neu();
 
   /* PDF-Objekte zusammensetzen */
@@ -1210,7 +1330,11 @@ function loescheUnterschrift(id){
   unterschriftVorhanden[id]=false;
   speichere();
 }
-function updateNamensschilder(){ $('untName').textContent=$('name').value||'–'; }
+function updateNamensschilder(){
+  const name=$('name').value||'–';
+  $('untName').textContent=name;
+  $('druckName').textContent=name==='–'?'':name;
+}
 
 /* ---------- Fehlerprotokoll & Diagnose ---------- */
 const FEHLER_LOG=[];
@@ -1236,8 +1360,9 @@ document.addEventListener('DOMContentLoaded',async()=>{
   vorbereiteLeinwand('canvasUl'); vorbereiteLeinwand('canvasAbt');
   const felder=['jahr','zeitraumTyp','von','bis','name','abteilungFrei','gebdatum','kontoinhaber','iban','kostenstelle','ueberwiesenAm','datumZeichen','datumUl','datumAbt','abtName'];
   felder.forEach(id=>{
-    $(id).addEventListener('input',()=>{speichere();berechne();});
-    $(id).addEventListener('change',()=>{speichere();berechne();});
+    const aktualisiere=()=>{speichere();berechne();if(id==='name') updateNamensschilder();};
+    $(id).addEventListener('input',aktualisiere);
+    $(id).addEventListener('change',aktualisiere);
   });
   document.querySelectorAll('input[name=klasse]').forEach(r=>r.addEventListener('change',()=>{
     document.querySelectorAll('.klasseAuswahl label').forEach(l=>l.classList.toggle('gewaehlt',l.querySelector('input').checked));
